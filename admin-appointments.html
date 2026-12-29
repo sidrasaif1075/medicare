@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment History - MediCare Admin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "admin") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🏥 Admin Dashboard</h1>
+<nav>
+<a href="dashboard.html">Home</a><a href="admin-appointments.html">Appointment History</a>
+<a href="admin-doctors.html">Doctors</a><a href="admin-patients.html">Patients</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+<main class="admin-main">
+<section class="admin-panel">
+<h2>Appointment History</h2>
+<p id="noData" style="text-align:center;display:none;">No appointments found.</p>
+<div class="admin-table-scroll">
+<table class="appointments-table">
+<thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Phone</th><th>Problem</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="appointmentList"></tbody>
+</table>
+</div>
+</section>
+</main>
+<footer><p>© 2026 MediCare Clinic | Admin Dashboard</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

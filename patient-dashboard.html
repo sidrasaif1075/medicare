@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Dashboard - MediCare</title>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "patient") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+<style>
+.dashboard-section { max-width: 1100px; margin: 30px auto; padding: 24px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+.dashboard-section h2 { color: #0b3d66; text-align: center; margin-bottom: 14px; }
+.table-scroll { overflow-x: auto; }
+.dashboard-section table { width: 100%; min-width: 850px; }
+</style>
+</head>
+<body>
+<header>
+<h1>🏥 Patient Dashboard</h1>
+<nav><a href="index.html">Home</a><a href="appointment.html">Book Appointment</a><a href="patient-dashboard.html">Dashboard</a><a href="#" onclick="logoutUser(); return false;">Logout</a></nav>
+</header>
+
+<main>
+<section class="dashboard-section">
+<h2>My Appointment History</h2>
+<p id="noData" style="text-align:center;display:none;">No appointments found.</p>
+<div class="table-scroll">
+<table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Phone</th><th>Problem</th><th>Status</th><th>Action</th></tr></thead><tbody id="appointmentList"></tbody></table>
+</div>
+</section>
+</main>
+
+<footer><p>© 2026 MediCare Clinic | Patient Dashboard</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - MediCare</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: linear-gradient(rgba(11,61,102,0.7), rgba(11,61,102,0.7)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1400'); background-size: cover; background-position: center; min-height: 100vh; display: flex; flex-direction: column; }
+header { background: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
+header h1 { color: #0b3d66; font-size: 22px; }
+header nav a { color: #0b3d66; text-decoration: none; margin-left: 25px; font-weight: 600; }
+.login-box { background: white; width: 400px; max-width: 92vw; margin: auto; padding: 35px; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.3); text-align: center; }
+.login-box h2 { color: #0b3d66; margin-bottom: 5px; }
+.login-box p { color: #777; font-size: 14px; margin-bottom: 20px; }
+.login-box input { width: 100%; padding: 13px; margin: 8px 0; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; outline: none; }
+.login-box input:focus { border-color: #00b4a2; }
+.login-box button { width: 100%; background: #00b4a2; color: white; border: none; padding: 14px; border-radius: 30px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 12px; }
+.login-box button:hover { background: #009487; }
+.login-box button:disabled { opacity: 0.6; cursor: wait; }
+.switch { margin-top: 16px; font-size: 14px; color: #555; }
+.switch a { color: #0b3d66; font-weight: bold; text-decoration: none; }
+#msg { margin-top: 10px; font-size: 14px; min-height: 18px; }
+</style>
+</head>
+<body>
+<header><h1>🏥 MediCare Clinic</h1><nav><a href="index.html">Home</a><a href="appointment.html">Book Appointment</a><a href="login.html">Login</a></nav></header>
+
+<div class="login-box">
+<h2>📝 Create Account</h2>
+<p>Patient accounts only. Your account will be saved in MongoDB.</p>
+<form id="signupForm">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email Address" required>
+<input type="tel" id="phone" placeholder="Phone Number (0300-1234567)" required>
+<input type="password" id="password" placeholder="Password (kam se kam 6 characters)" required>
+<input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+<button type="submit" id="signupBtn">Sign Up</button>
+</form>
+<p id="msg"></p>
+<div class="switch">Create account First <a href="login.html">Login </a></div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+const currentUser = getLoggedInUser();
+if (getToken() && currentUser) window.location.replace(dashboardForRole(currentUser.role));
+document.getElementById("signupForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("signupBtn");
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if (password !== confirmPassword) {
+    msg.style.color = "red";
+    msg.textContent = "The password and confirm password do not match.";
+    return;
+  }
+
+  btn.disabled = true;
+  msg.style.color = "#0b3d66";
+  msg.textContent = "Account creating...";
+  try {
+    const data = await apiPost("/api/auth/signup", { name, email, phone, password });
+    saveAuth(data.token, data.user);
+    msg.style.color = "green";
+    msg.textContent = data.message + " Your patient dashboard is ready.";
+    setTimeout(() => { window.location.href = "patient-dashboard.html"; }, 900);
+  } catch (err) {
+    msg.style.color = "red";
+    msg.textContent = err.message;
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

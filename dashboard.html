@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Home - MediCare</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "admin") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🏥 Admin Dashboard</h1>
+<nav>
+<a href="dashboard.html">Home</a>
+<a href="admin-appointments.html">Appointment History</a>
+<a href="admin-doctors.html">Doctors</a>
+<a href="admin-patients.html">Patients</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+
+<main class="admin-main">
+<section class="admin-panel">
+<h2>Clinic Overview</h2>
+<div class="admin-stats" id="adminStats">
+<a class="admin-stat-card" href="admin-doctors.html">
+<span class="admin-stat-label">Doctors</span><span class="admin-stat-value" id="statDoctors">--</span><small>View and manage doctors</small>
+</a>
+<a class="admin-stat-card" href="admin-patients.html">
+<span class="admin-stat-label">Patients</span><span class="admin-stat-value" id="statPatients">--</span><small>Registered patient accounts</small>
+</a>
+<a class="admin-stat-card" href="admin-appointments.html">
+<span class="admin-stat-label">Appointments</span><span class="admin-stat-value" id="statAppointments">--</span><small>View appointment history</small>
+</a>
+<a class="admin-stat-card" href="admin-appointments.html">
+<span class="admin-stat-label">Pending</span><span class="admin-stat-value" id="statPending">--</span><small>Waiting for review</small>
+</a>
+<a class="admin-stat-card" href="admin-appointments.html">
+<span class="admin-stat-label">Accepted</span><span class="admin-stat-value" id="statAccepted">--</span><small>Accepted appointments</small>
+</a>
+<a class="admin-stat-card" href="admin-appointments.html">
+<span class="admin-stat-label">Completed</span><span class="admin-stat-value" id="statCompleted">--</span><small>Completed visits</small>
+</a>
+<a class="admin-stat-card" href="admin-appointments.html">
+<span class="admin-stat-label">Rejected</span><span class="admin-stat-value" id="statRejected">--</span><small>Rejected appointments</small>
+</a>
+</div>
+<p id="statsError" role="status"></p>
+</section>
+</main>
+
+<footer><p>© 2026 MediCare Clinic | Admin Dashboard</p></footer>
+<script src="admin.js"></script>
+</body>
+</html>

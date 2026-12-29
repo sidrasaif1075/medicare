@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Home - MediCare</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="doctor.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "doctor") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🩺 Doctor Dashboard</h1>
+<nav>
+<a href="doctor.html">Home</a>
+<a href="doctor-appointments.html">Appointment History</a>
+<a href="doctor-profile.html">Profile</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+<main class="doctor-main">
+<section class="doctor-panel">
+<h2>Appointment Status</h2>
+<div id="doctorStats" class="doctor-stats">
+<a class="doctor-stat-card" href="doctor-appointments.html">
+<span class="doctor-stat-label">Pending approval</span><span id="doctorStatPending" class="doctor-stat-value">--</span><small>Waiting for admin</small>
+</a>
+<a class="doctor-stat-card" href="doctor-appointments.html">
+<span class="doctor-stat-label">Accepted</span><span id="doctorStatAccepted" class="doctor-stat-value">--</span><small>Approved appointments</small>
+</a>
+<a class="doctor-stat-card" href="doctor-appointments.html">
+<span class="doctor-stat-label">Today</span><span id="doctorStatToday" class="doctor-stat-value">--</span><small>Scheduled for today</small>
+</a>
+<a class="doctor-stat-card" href="doctor-appointments.html">
+<span class="doctor-stat-label">Coming up</span><span id="doctorStatUpcoming" class="doctor-stat-value">--</span><small>Future appointments</small>
+</a>
+<a class="doctor-stat-card" href="doctor-appointments.html">
+<span class="doctor-stat-label">Completed</span><span id="doctorStatCompleted" class="doctor-stat-value">--</span><small>Completed visits</small>
+</a>
+<a class="doctor-stat-card" href="doctor-appointments.html">
+<span class="doctor-stat-label">Rejected</span><span id="doctorStatRejected" class="doctor-stat-value">--</span><small>Not approved</small>
+</a>
+</div>
+<p id="doctorHomeError" class="doctor-appointments-error" role="status"></p>
+</section>
+</main>
+<footer><p>© 2026 MediCare Clinic | Doctor Dashboard</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

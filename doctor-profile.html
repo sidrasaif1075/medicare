@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Profile - MediCare</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="doctor.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "doctor") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🩺 Doctor Dashboard</h1>
+<nav>
+<a href="doctor.html">Home</a>
+<a href="doctor-appointments.html">Appointment History</a>
+<a href="doctor-profile.html">Profile</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+<main class="doctor-main">
+<section class="doctor-panel doctor-profile-card" aria-labelledby="doctorProfileName">
+<img id="doctorProfilePhoto" class="doctor-profile-photo" src="doctor-placeholder.svg" alt="Doctor photo">
+<h2 id="doctorProfileName" class="doctor-profile-name">Loading profile...</h2>
+<p id="doctorProfileSpecialty" class="doctor-profile-specialty"></p>
+<div class="doctor-profile-details">
+<div class="doctor-profile-detail"><b>Email</b><span id="doctorProfileEmail">Loading...</span></div>
+<div class="doctor-profile-detail"><b>Phone</b><span id="doctorProfilePhone">Loading...</span></div>
+<div class="doctor-profile-detail"><b>Working days</b><span id="doctorProfileDays">Loading...</span></div>
+<div class="doctor-profile-detail"><b>Available time slots</b><span id="doctorProfileSlots">Loading...</span></div>
+</div>
+<p id="doctorProfileError" class="doctor-appointments-error" role="status"></p>
+</section>
+</main>
+<footer><p>© 2026 MediCare Clinic | Doctor Dashboard</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

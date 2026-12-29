@@ -1,0 +1,49 @@
+.doctor-main { max-width: 1180px; margin: 30px auto; padding: 0 18px; }
+.doctor-panel { margin-bottom: 22px; padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+.doctor-panel h2 { margin-bottom: 18px; color: #0b3d66; }
+.doctor-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
+.doctor-stat-card { display: block; min-height: 120px; padding: 20px; border: 1px solid #e2ebf1; border-radius: 12px; background: #fff; color: #0b3d66; text-decoration: none; box-shadow: 0 3px 12px rgba(0,0,0,0.05); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.doctor-stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+.doctor-stat-card span { display: block; }
+.doctor-stat-label { color: #526273; font-size: 14px; font-weight: 600; }
+.doctor-stat-value { margin-top: 8px; font-size: 30px; font-weight: 700; }
+.doctor-stat-card small { display: block; margin-top: 5px; color: #718096; }
+.doctor-history-tabs { display: flex; gap: 8px; margin: 0 0 20px; border-bottom: 1px solid #dce5ec; }
+.doctor-history-tab { position: relative; min-height: 48px; padding: 11px 18px; border: 0; background: transparent; color: #526273; font: inherit; font-weight: 600; cursor: pointer; }
+.doctor-history-tab:hover { color: #0b3d66; }
+.doctor-history-tab[aria-selected="true"] { color: #087f5b; }
+.doctor-history-tab[aria-selected="true"]::after { position: absolute; right: 12px; bottom: -1px; left: 12px; height: 3px; background: #00b4a2; content: ""; }
+.doctor-history-tab:focus-visible { outline: 2px solid #0b3d66; outline-offset: -3px; }
+.doctor-tab-panel[hidden] { display: none; }
+.doctor-history-section h2 { margin-bottom: 12px; }
+.doctor-table-scroll { overflow-x: auto; }
+.doctor-table-scroll table { width: 100%; min-width: 850px; margin: 16px 0 0; }
+.doctor-empty { margin: 18px 0; color: #718096; text-align: center; }
+.doctor-appointments-error { color: #a52620; }
+.doctor-profile-card { display: grid; justify-items: center; text-align: center; }
+.doctor-profile-photo { width: 128px; height: 128px; margin: 4px 0 18px; border: 1px solid #dce5ec; border-radius: 50%; object-fit: cover; background: #e8f2f8; }
+.doctor-profile-name { margin: 0 0 5px; color: #0b3d66; font-size: 24px; }
+.doctor-profile-specialty { margin-bottom: 18px; color: #526273; }
+.doctor-profile-details { display: grid; width: min(100%, 720px); grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; text-align: left; }
+.doctor-profile-detail { padding: 14px; border-radius: 9px; background: #f4f8fb; overflow-wrap: anywhere; }
+.doctor-profile-detail b { display: block; margin-bottom: 5px; color: #0b3d66; }
+.appointment-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.appointment-action-button { min-height: 40px; padding: 9px 14px; border: 1px solid #087f5b; border-radius: 8px; background: #087f5b; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.appointment-action-button:hover:not(:disabled) { background: #06694b; }
+.appointment-action-button:focus-visible { outline: 3px solid #0b3d66; outline-offset: 2px; }
+.appointment-action-button:disabled { cursor: wait; opacity: 0.65; }
+.appointment-action-availability { color: #526273; font-size: 13px; }
+.appointment-action-message { display: block; margin-top: 6px; color: #0b3d66; font-size: 12px; }
+.appointment-action-message:empty { display: none; }
+.appointment-status-label { display: inline-block; padding: 5px 9px; border-radius: 20px; background: #edf2f7; color: #394b59; }
+.appointment-status-label.appointment-status-pending { background: #fff5d9; color: #805b00; }
+.appointment-status-label.appointment-status-accepted { background: #e2f5eb; color: #087f5b; }
+.appointment-status-label.appointment-status-rejected { background: #ffebe9; color: #a52620; }
+.appointment-status-label.appointment-status-completed { background: #e7edff; color: #354a8a; }
+@media (max-width: 600px) {
+  .doctor-main { margin-top: 20px; padding: 0 12px; }
+  .doctor-panel { padding: 18px 14px; }
+  .doctor-profile-details { grid-template-columns: 1fr; }
+  .doctor-history-tabs { gap: 0; }
+  .doctor-history-tab { flex: 1; padding-right: 8px; padding-left: 8px; }
+}

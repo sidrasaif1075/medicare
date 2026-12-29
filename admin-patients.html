@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patients - MediCare Admin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "admin") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🏥 Admin Dashboard</h1>
+<nav>
+<a href="dashboard.html">Home</a><a href="admin-appointments.html">Appointment History</a>
+<a href="admin-doctors.html">Doctors</a><a href="admin-patients.html">Patients</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+<main class="admin-main">
+<section class="admin-panel">
+<h2>Registered Patients</h2>
+<p id="noPatients" hidden>No registered patients found.</p>
+<p id="patientsError" role="status"></p>
+<div class="admin-table-scroll">
+<table>
+<thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
+<tbody id="patientsList"></tbody>
+</table>
+</div>
+</section>
+</main>
+<footer><p>© 2026 MediCare Clinic | Admin Dashboard</p></footer>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Doctor - MediCare Admin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "admin") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🏥 Admin Dashboard</h1>
+<nav>
+<a href="dashboard.html">Home</a><a href="admin-appointments.html">Appointment History</a>
+<a href="admin-doctors.html">Doctors</a><a href="admin-patients.html">Patients</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+<main class="admin-main">
+<section class="admin-panel">
+<h2>Add New Doctor</h2>
+<form id="doctorForm" class="admin-form">
+<label>Doctor name<input name="doctorName" required></label>
+<label>Login email<input name="doctorEmail" type="email" required></label>
+<label>Phone<input name="doctorPhone" type="tel" required></label>
+<label>Specialty<select id="newDoctorSpecialty" name="newDoctorSpecialty" required></select></label>
+<label>Temporary password<input name="password" type="password" minlength="6" required></label>
+<label class="doctor-photo-upload">Doctor photo (optional, JPG/PNG/WebP, max 4 MB)<input id="newDoctorPhoto" name="doctorPhoto" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+<div class="doctor-photo-preview"><img id="newDoctorPhotoPreview" src="doctor-placeholder.svg" alt="Doctor photo preview"></div>
+<fieldset>
+<legend>Working days</legend>
+<div class="day-options">
+<label><input type="checkbox" name="availableDays" value="Sunday"> Sunday</label>
+<label><input type="checkbox" name="availableDays" value="Monday"> Monday</label>
+<label><input type="checkbox" name="availableDays" value="Tuesday"> Tuesday</label>
+<label><input type="checkbox" name="availableDays" value="Wednesday"> Wednesday</label>
+<label><input type="checkbox" name="availableDays" value="Thursday"> Thursday</label>
+<label><input type="checkbox" name="availableDays" value="Friday"> Friday</label>
+<label><input type="checkbox" name="availableDays" value="Saturday"> Saturday</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Available time slots</legend>
+<div id="newDoctorSlots" class="slot-options"></div>
+</fieldset>
+<button class="btn" type="submit">Create Doctor Account</button>
+</form>
+<p id="createDoctorMessage" role="status"></p>
+</section>
+</main>
+<footer><p>© 2026 MediCare Clinic | Admin Dashboard</p></footer>
+<script src="admin.js"></script>
+</body>
+</html>

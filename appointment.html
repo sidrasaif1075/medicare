@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment - MediCare</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: #f2f6f9; }
+.top-bar { background: #0b3d66; color: white; padding: 8px 40px; font-size: 13px; display: flex; justify-content: space-between; }
+header { background: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+header h1 { color: #0b3d66; font-size: 22px; }
+header nav a { color: #0b3d66; text-decoration: none; margin-left: 25px; font-weight: 600; }
+.form-box { background: white; max-width: 600px; margin: 35px auto; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.form-box h2 { color: #0b3d66; text-align: center; font-size: 26px; margin-bottom: 5px; }
+.form-box p { text-align: center; color: #777; font-size: 14px; margin-bottom: 25px; }
+label { display: block; font-weight: 600; color: #0b3d66; margin: 15px 0 6px; font-size: 14px; }
+input, select, textarea { width: 100%; padding: 13px 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; outline: none; background: #f9fbfc; }
+input:focus, select:focus, textarea:focus { border-color: #00b4a2; background: white; }
+.btn-book { width: 100%; background: #00b4a2; color: white; border: none; padding: 15px; border-radius: 30px; font-size: 17px; font-weight: bold; cursor: pointer; margin-top: 22px; }
+.btn-book:hover { background: #009487; }
+#successMsg { text-align: center; color: green; font-weight: bold; margin-top: 15px; }
+.note { background: #fff8e1; border-left: 4px solid orange; padding: 12px; border-radius: 8px; font-size: 13px; color: #666; margin-top: 18px; text-align: center; }
+footer { background: #0b3d66; color: white; text-align: center; padding: 20px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar"><span>📞 0300-1234567 | 📧 info@medicare.com</span><span>⏰ Mon - Sat : 9:00 AM - 8:00 PM</span></div>
+
+<header>
+<h1>🏥 MediCare Clinic</h1>
+<nav><a href="index.html">Home</a><a href="appointment.html">Book Appointment</a><a href="login.html">Login</a><a href="signup.html">Patient Sign Up</a></nav>
+</header>
+
+<div class="form-box">
+<h2>Book Your Appointment</h2>
+<p>Fill the form below to confirm your appointment. Login before booking to save it to your history.</p>
+
+<form id="appointmentForm">
+<p id="loginNotice" style="display:none;color:#b42318;text-align:center;">Login as a patient before booking so the appointment appears in your history. <a href="login.html">Login</a></p>
+<label>Full Name</label>
+<input type="text" id="patientName" placeholder="Enter your full name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="0300-1234567" required>
+
+<label>Select Doctor</label>
+<select id="doctor" required>
+<option value="">Select Doctor</option>
+</select>
+
+<label>Select Date</label>
+<input type="date" id="date" required>
+
+<label>Available Time Slots</label>
+<div id="slotBox" style="display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px;">
+<p style="color:#777;font-size:14px;margin:0;">Pehle doctor aur date select karein, phir us doctor ke available slots yahan show honge.</p>
+</div>
+<input type="hidden" id="time" required>
+
+<label>Your Problem / Symptoms</label>
+<textarea id="reason" rows="3" placeholder="e.g. Fever, Headache, Skin Issue" required></textarea>
+
+<button type="submit" class="btn-book">Confirm Appointment →</button>
+<p id="successMsg"></p>
+<p style="text-align:center;"><a id="dashboardLink" href="patient-dashboard.html" hidden>View appointment history</a></p>
+
+<div class="note">⏳ <b>Note:</b> After booking, your appointment status will be <b style="color:orange;">Pending</b>. Admin will accept or reject it. Signed-in patients can see its status on their dashboard.</div>
+</form>
+</div>
+
+<footer><p>© 2026 MediCare Clinic - Doctor Appointment System</p></footer>
+
+<script src="doctors.js"></script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

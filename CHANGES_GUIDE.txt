@@ -1,0 +1,46 @@
+MediCare Project - Login, Dashboards, Doctors and Appointments
+=============================================================
+
+LOGIN AND SIGN UP
+- Everyone uses login.html. The account role decides the dashboard.
+- Sign up is for patients only.
+- Admin login is always: admin@medicare.com / admin123
+- Admin creates doctor accounts and shares their email and password.
+- Old doctor-login.html and admin-login.html links redirect to login.html.
+
+ADMIN DASHBOARD
+- Home shows doctor and patient totals plus appointment status statistics.
+- Appointment History lists all appointments and lets admin accept/reject them.
+- Doctors lists and manages doctor details/timetables. The floating + button
+  opens a separate page for adding a doctor and issuing login credentials.
+- Patients lists all registered patients.
+- Log out from the dashboard.
+
+DOCTOR DASHBOARD
+- Each doctor sees only their assigned appointments.
+- Appointments are grouped into today, upcoming and past.
+- Doctors can mark accepted appointments as completed.
+- The profile area shows the doctor's contact details and timetable.
+- Log out from the dashboard.
+
+PATIENT DASHBOARD
+- Patients can book appointments and see their appointment statuses:
+  Pending, Accepted, Rejected, or Completed.
+- Appointments booked while signed in appear on that patient's dashboard.
+- The dashboard does not show doctor/admin login or sign-up links.
+- Patients can log out from the dashboard.
+
+APPOINTMENTS AND TIMETABLES
+- Doctor records and weekly schedules are managed in MongoDB.
+- The booking form shows only the selected doctor's available time slots.
+- A booked slot cannot be booked again unless its appointment is rejected.
+
+RUN THE PROJECT
+1. Start MongoDB.
+2. In PowerShell/Terminal, open the backend folder and run:
+      npm install
+      npm start
+3. Open http://localhost:5000 in the browser.
+
+The Node/MongoDB backend is required for login, dashboards, schedules, and
+appointment management. The older Java files are not used by this workflow.

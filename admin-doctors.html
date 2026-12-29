@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctors - MediCare Admin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "admin") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🏥 Admin Dashboard</h1>
+<nav>
+<a href="dashboard.html">Home</a><a href="admin-appointments.html">Appointment History</a>
+<a href="admin-doctors.html">Doctors</a><a href="admin-patients.html">Patients</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+<main class="admin-main">
+<section class="admin-panel">
+<h2>Doctors & Timetables</h2>
+<p>Review doctor contact information and open a profile to manage details and timetables.</p>
+<div id="doctorsList" class="doctor-card-grid"></div>
+</section>
+</main>
+<a class="admin-fab" href="admin-add-doctor.html" aria-label="Add a doctor" title="Add a doctor">+</a>
+<footer><p>© 2026 MediCare Clinic | Admin Dashboard</p></footer>
+<script src="admin.js"></script>
+</body>
+</html>

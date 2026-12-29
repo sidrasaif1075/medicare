@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - MediCare</title>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script>
+<script>
+var currentProfileUser = getLoggedInUser();
+if (!getToken() || !currentProfileUser) window.location.replace("login.html");
+</script>
+<style>
+.profile-card { max-width: 800px; margin: 30px auto; background: white; padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.profile-card h2 { color: #0b3d66; margin-bottom: 18px; text-align: center; }
+.profile-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.profile-details p { padding: 12px; background: #f2f6f9; border-radius: 8px; }
+.profile-actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+.profile-actions a, .profile-actions button { padding: 11px 20px; border: 0; border-radius: 8px; text-decoration: none; font-weight: bold; cursor: pointer; }
+.profile-actions a { background: #0a6ebd; color: white; }
+.profile-actions button { background: #e74c3c; color: white; }
+#profileMessage { text-align: center; margin-top: 12px; color: #b42318; }
+</style>
+</head>
+<body>
+<header>
+<h1>🏥 MediCare Clinic</h1>
+<nav><a href="index.html">Home</a><a href="appointment.html">Book Appointment</a><a href="profile.html">Profile</a></nav>
+</header>
+
+<main>
+<section class="profile-card">
+<h2>My Profile</h2>
+<div class="profile-details">
+<p><b>Name:</b> <span id="profileName">Loading...</span></p>
+<p><b>Email:</b> <span id="profileEmail">Loading...</span></p>
+<p><b>Phone:</b> <span id="profilePhone">Loading...</span></p>
+<p><b>Account type:</b> <span id="profileRole">Loading...</span></p>
+</div>
+<p id="profileMessage" role="status"></p>
+<div class="profile-actions">
+<button type="button" onclick="logoutUser()">Logout</button>
+</div>
+</section>
+
+</main>
+
+<footer><p>© 2026 MediCare Clinic - Doctor Appointment System</p></footer>
+
+<script>
+(async function() {
+  const user = getLoggedInUser();
+  if (!getToken() || !user) return;
+
+  try {
+    const response = await fetch(API_BASE + "/api/auth/me", {
+      headers: { "Authorization": "Bearer " + getToken() },
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || "Profile load nahi ho saka.");
+    document.getElementById("profileName").textContent = data.user.name;
+    document.getElementById("profileEmail").textContent = data.user.email;
+    document.getElementById("profilePhone").textContent = data.user.phone;
+    document.getElementById("profileRole").textContent = data.user.role;
+  } catch (error) {
+    document.getElementById("profileMessage").textContent = error.message;
+  }
+})();
+</script>
+</body>
+</html>

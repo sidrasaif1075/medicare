@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Details - MediCare Admin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "admin") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🏥 Admin Dashboard</h1>
+<nav>
+<a href="dashboard.html">Home</a><a href="admin-appointments.html">Appointment History</a>
+<a href="admin-doctors.html">Doctors</a><a href="admin-patients.html">Patients</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+<main class="admin-main">
+<section class="admin-panel">
+<a class="doctor-back-link" href="admin-doctors.html">← Back to Doctors</a>
+<h2>Doctor Details</h2>
+<p>Update the doctor's profile, login, and timetable.</p>
+<p id="doctorDetailsMessage" role="status" aria-live="polite"></p>
+<form id="doctorDetailsForm" class="admin-form" hidden>
+<label>Doctor name<input name="doctorName" required autocomplete="name"></label>
+<label>Login email<input name="doctorEmail" type="email" required autocomplete="email"></label>
+<label>Phone<input name="doctorPhone" type="tel" required autocomplete="tel"></label>
+<label>Specialty<select name="newDoctorSpecialty" required></select></label>
+<label>Reset password (optional)<input name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Leave blank to keep current"></label>
+<label class="doctor-photo-upload">Doctor photo (JPG/PNG/WebP, max 4 MB)<input id="doctorPhotoFile" name="doctorPhoto" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+<div class="doctor-photo-preview">
+<img id="doctorPhotoPreview" src="doctor-placeholder.svg" alt="Doctor photo preview">
+<button id="removeDoctorPhoto" class="doctor-remove-photo" type="button" hidden>Remove photo</button>
+</div>
+<fieldset>
+<legend>Working days</legend>
+<div class="day-options">
+<label><input type="checkbox" name="availableDays" value="Sunday"> Sunday</label>
+<label><input type="checkbox" name="availableDays" value="Monday"> Monday</label>
+<label><input type="checkbox" name="availableDays" value="Tuesday"> Tuesday</label>
+<label><input type="checkbox" name="availableDays" value="Wednesday"> Wednesday</label>
+<label><input type="checkbox" name="availableDays" value="Thursday"> Thursday</label>
+<label><input type="checkbox" name="availableDays" value="Friday"> Friday</label>
+<label><input type="checkbox" name="availableDays" value="Saturday"> Saturday</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Available time slots</legend>
+<div id="doctorDetailsSlots" class="slot-options"></div>
+</fieldset>
+<button class="btn" type="submit">Save Doctor Details</button>
+</form>
+</section>
+</main>
+<footer><p>© 2026 MediCare Clinic | Admin Dashboard</p></footer>
+<script src="admin.js"></script>
+</body>
+</html>

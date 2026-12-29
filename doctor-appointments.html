@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment History - MediCare</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="doctor.css">
+<script src="auth.js"></script>
+<script>
+(function() {
+  var user = getLoggedInUser();
+  if (!getToken() || !user) window.location.replace("login.html");
+  else if (user.role !== "doctor") window.location.replace(dashboardForRole(user.role));
+})();
+</script>
+</head>
+<body>
+<header>
+<h1>🩺 Doctor Dashboard</h1>
+<nav>
+<a href="doctor.html">Home</a>
+<a href="doctor-appointments.html">Appointment History</a>
+<a href="doctor-profile.html">Profile</a>
+<a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+</header>
+<main id="doctorAppointmentHistory" class="doctor-main">
+<p id="appointmentsError" class="doctor-appointments-error" role="status"></p>
+<div class="doctor-history-tabs" role="tablist" aria-label="Appointment history">
+<button id="doctorTabToday" class="doctor-history-tab" type="button" role="tab" aria-selected="true" aria-controls="todayPanel" tabindex="0">Today's</button>
+<button id="doctorTabUpcoming" class="doctor-history-tab" type="button" role="tab" aria-selected="false" aria-controls="upcomingPanel" tabindex="-1">Upcoming</button>
+<button id="doctorTabCompleted" class="doctor-history-tab" type="button" role="tab" aria-selected="false" aria-controls="completedPanel" tabindex="-1">Completed</button>
+</div>
+<div id="todayPanel" class="doctor-tab-panel" role="tabpanel" aria-labelledby="doctorTabToday">
+<section class="doctor-panel doctor-history-section">
+<h2>Today's Appointments</h2>
+<div class="doctor-table-scroll"><table>
+<thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Phone</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="todayAppointments"></tbody>
+</table></div>
+<p id="todayNoData" class="doctor-empty">No appointments scheduled for today.</p>
+</section>
+</div>
+<div id="upcomingPanel" class="doctor-tab-panel" role="tabpanel" aria-labelledby="doctorTabUpcoming" hidden>
+<section class="doctor-panel doctor-history-section">
+<h2>Upcoming Appointments</h2>
+<div class="doctor-table-scroll"><table>
+<thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Phone</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="upcomingAppointments"></tbody>
+</table></div>
+<p id="upcomingNoData" class="doctor-empty">No upcoming appointments.</p>
+</section>
+</div>
+<div id="completedPanel" class="doctor-tab-panel" role="tabpanel" aria-labelledby="doctorTabCompleted" hidden>
+<section class="doctor-panel doctor-history-section">
+<h2>Completed Appointments</h2>
+<div class="doctor-table-scroll"><table>
+<thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Phone</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="completedAppointments"></tbody>
+</table></div>
+<p id="completedNoData" class="doctor-empty">No completed appointments.</p>
+</section>
+</div>
+</main>
+<footer><p>© 2026 MediCare Clinic | Doctor Dashboard</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
